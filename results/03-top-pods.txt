@@ -1,0 +1,8 @@
+NAME                                     CPU(cores)   MEMORY(bytes)   
+nginx-frontend-6689987bd9-d89tq          1m           4Mi             
+python-backend-866dc49dc7-7lb4x          98m          28Mi            
+python-backend-866dc49dc7-99zr5          96m          28Mi            
+python-backend-866dc49dc7-jrdcn          3m           28Mi            
+python-backend-866dc49dc7-jwv5n          4m           28Mi            
+python-backend-866dc49dc7-xxgc8          190m         28Mi            
+python-load-generator-694c9b4bb4-rbrxs   2m           28Mi            

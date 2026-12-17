@@ -1,0 +1,29 @@
+NAME                                         READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/nginx-frontend-6689987bd9-d89tq          1/1     Running   0          81s   10.42.0.16   kubernetesmegajalnott   <none>           <none>
+pod/python-backend-866dc49dc7-7lb4x          1/1     Running   0          81s   10.42.0.17   kubernetesmegajalnott   <none>           <none>
+pod/python-backend-866dc49dc7-99zr5          0/1     Running   0          5s    10.42.0.20   kubernetesmegajalnott   <none>           <none>
+pod/python-backend-866dc49dc7-jrdcn          0/1     Running   0          5s    10.42.0.19   kubernetesmegajalnott   <none>           <none>
+pod/python-backend-866dc49dc7-xxgc8          1/1     Running   0          81s   10.42.0.18   kubernetesmegajalnott   <none>           <none>
+pod/python-load-generator-694c9b4bb4-rbrxs   1/1     Running   0          81s   10.42.0.15   kubernetesmegajalnott   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/nginx-frontend   NodePort    10.43.222.177   <none>        80:31765/TCP   81s   app=nginx-frontend
+service/python-backend   ClusterIP   10.43.218.55    <none>        8765/TCP       81s   app=python-backend
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS       IMAGES                                    SELECTOR
+deployment.apps/nginx-frontend          1/1     1            1           81s   nginx            nginx:1.27-alpine                         app=nginx-frontend
+deployment.apps/python-backend          2/4     4            2           81s   python-backend   docker.io/szamimate/python-homework:1.0   app=python-backend
+deployment.apps/python-load-generator   1/1     1            1           81s   load-generator   docker.io/szamimate/python-homework:1.0   app=python-load-generator
+
+NAME                                               DESIRED   CURRENT   READY   AGE   CONTAINERS       IMAGES                                    SELECTOR
+replicaset.apps/nginx-frontend-6689987bd9          1         1         1       81s   nginx            nginx:1.27-alpine                         app=nginx-frontend,pod-template-hash=6689987bd9
+replicaset.apps/python-backend-866dc49dc7          4         4         2       81s   python-backend   docker.io/szamimate/python-homework:1.0   app=python-backend,pod-template-hash=866dc49dc7
+replicaset.apps/python-load-generator-694c9b4bb4   1         1         1       81s   load-generator   docker.io/szamimate/python-homework:1.0   app=python-load-generator,pod-template-hash=694c9b4bb4
+
+NAME                                             REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 208%/50%   2         5         2          81s
+
+NAME                              DATA   AGE
+configmap/kube-root-ca.crt        1      5h1m
+configmap/load-generator-config   4      81s
+configmap/nginx-config            2      81s

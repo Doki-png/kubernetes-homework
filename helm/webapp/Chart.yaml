@@ -1,0 +1,6 @@
+apiVersion: v2
+name: TH0EEQHW
+description: Two-tier web app (Nginx frontend + Python backend) with HPA and a load generator - Kubernetes homework, TH0EEQ
+type: application
+version: 0.1.0
+appVersion: "1.0"
