@@ -4,7 +4,7 @@ Többkomponensű cloud native alkalmazás: Nginx frontend, Python backend, load 
 
 | | |
 |---|---|
-| Hallgató | [Név] |
+| Hallgató | Szamkó Máté |
 | Neptun-kód | TH0EEQ |
 | Kubernetes namespace | `th0eeq` |
 | Python Service port (RandomPort-1) | `8765` |
