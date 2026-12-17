@@ -112,7 +112,7 @@ Az oktatói klaszteren nem volt elég szabad CPU (a Podok Pending állapotban ma
 
 ![KEP-03 – saját klaszter és mappaszerkezet](screenshots/KEP-03.png)
 
-*3. kép: A saját klaszter (`kubectl get nodes -o wide`, `helm version`) és a projekt mappaszerkezete (`tree`).*
+*3. kép: A projekt mappaszerkezete (`tree`).*
 
 ## 3. Docker image készítése (Docker image creation)
 
